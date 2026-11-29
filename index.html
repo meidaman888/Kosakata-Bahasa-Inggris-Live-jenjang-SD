@@ -1,0 +1,422 @@
+<!-- ... existing code ... -->
+        /* Animasi floating score */
+        @keyframes floatUp {
+            0% { opacity: 0; transform: translateY(20px) scale(0.6); }
+            20% { opacity: 1; transform: translateY(-10px) scale(1.15); }
+            80% { opacity: 1; transform: translateY(-55px) scale(1.05); }
+            100% { opacity: 0; transform: translateY(-90px) scale(0.95); }
+        }
+
+        .floating-feedback {
+            animation: floatUp 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            pointer-events: none;
+        }
+<!-- ... existing code ... -->
+        <!-- Nyawa & Kategori -->
+        <div class="flex items-center gap-2 pointer-events-auto">
+            <button id="btn-toggle-bgm" title="Nyalakan/Matikan Backsound Musik" class="glass-panel p-2.5 rounded-2xl shadow-lg hover:bg-slate-800/80 transition active:scale-95 text-base sm:text-lg flex items-center justify-center border border-cyan-500/30">
+                🎵
+            </button>
+
+            <div class="glass-panel px-3.5 py-2 rounded-2xl shadow-lg flex items-center gap-2">
+                <span class="text-xs text-slate-400 font-semibold hidden sm:inline">Topik SD:</span>
+                <span id="current-category-badge" class="text-xs sm:text-sm font-bold text-indigo-300 bg-indigo-500/20 px-2.5 py-1 rounded-lg border border-indigo-500/30">
+                    Semua Topik SD
+                </span>
+            </div>
+
+            <div class="glass-panel px-3.5 py-2 rounded-2xl shadow-lg flex items-center gap-1" id="lives-container">
+                <!-- Hati akan dirender lewat JS -->
+            </div>
+        </div>
+    </header>
+<!-- ... existing code ... -->
+                    <select id="select-category" class="w-full bg-slate-900/90 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-cyan-400">
+                        <option value="all">🌟 Semua Topik SD (100+ Kata)</option>
+                        <option value="school">🎒 Peralatan Sekolah</option>
+                        <option value="animals">🦁 Nama Hewan</option>
+                        <option value="colors">🎨 Warna & Angka</option>
+                        <option value="fruits">🍎 Buah & Makanan</option>
+                        <option value="family">👨‍👩‍👧‍👦 Keluarga & Tubuh</option>
+                        <option value="nature">🌈 Alam & Cuaca</option>
+                        <option value="vehicles">🚗 Kendaraan & Tempat</option>
+                        <option value="actions">🏃 Kata Kerja Sehari-hari</option>
+                    </select>
+                </div>
+<!-- ... existing code ... -->
+            { word: "TEACHER", phonetic: "/ˈtiː.tʃər/", meaning: "Guru", category: "school", tier: 2, color: "#14b8a6", aliases: ["teacher", "teachers"] },
+            { word: "STUDENT", phonetic: "/ˈstjuː.dənt/", meaning: "Murid", category: "school", tier: 3, color: "#0ea5e9", aliases: ["student", "students"] },
+            { word: "CLASSROOM", phonetic: "/ˈklɑːs.ruːm/", meaning: "Ruang Kelas", category: "school", tier: 3, color: "#f43f5e", aliases: ["classroom"] },
+            { word: "BLACKBOARD", phonetic: "/ˈblæk.bɔːd/", meaning: "Papan Tulis", category: "school", tier: 2, color: "#334155", aliases: ["blackboard", "board"] },
+            { word: "NOTEBOOK", phonetic: "/ˈnəʊt.bʊk/", meaning: "Buku Catatan", category: "school", tier: 2, color: "#0284c7", aliases: ["notebook"] },
+            { word: "SCISSORS", phonetic: "/ˈsɪz.əz/", meaning: "Gunting", category: "school", tier: 3, color: "#e11d48", aliases: ["scissors", "scissor"] },
+            { word: "LIBRARY", phonetic: "/ˈlaɪ.brər.i/", meaning: "Perpustakaan", category: "school", tier: 3, color: "#7c3aed", aliases: ["library"] },
+
+            // 2. Nama Hewan (Animals)
+            { word: "CAT", phonetic: "/kæt/", meaning: "Kucing", category: "animals", tier: 1, color: "#f97316", aliases: ["cat", "cats"] },
+            { word: "DOG", phonetic: "/dɒɡ/", meaning: "Anjing", category: "animals", tier: 1, color: "#eab308", aliases: ["dog", "dogs"] },
+            { word: "BIRD", phonetic: "/bɜːd/", meaning: "Burung", category: "animals", tier: 1, color: "#06b6d4", aliases: ["bird", "birds"] },
+            { word: "FISH", phonetic: "/fɪʃ/", meaning: "Ikan", category: "animals", tier: 1, color: "#3b82f6", aliases: ["fish", "fishes"] },
+            { word: "DUCK", phonetic: "/dʌk/", meaning: "Bebek", category: "animals", tier: 1, color: "#f59e0b", aliases: ["duck", "ducks"] },
+            { word: "COW", phonetic: "/kaʊ/", meaning: "Sapi", category: "animals", tier: 1, color: "#64748b", aliases: ["cow", "cows"] },
+            { word: "GOAT", phonetic: "/ɡəʊt/", meaning: "Kambing", category: "animals", tier: 1, color: "#d97706", aliases: ["goat", "goats"] },
+            { word: "CHICKEN", phonetic: "/ˈtʃɪk.ɪn/", meaning: "Ayam", category: "animals", tier: 2, color: "#f97316", aliases: ["chicken", "chickens"] },
+            { word: "LION", phonetic: "/ˈlaɪ.ən/", meaning: "Singa", category: "animals", tier: 2, color: "#ef4444", aliases: ["lion", "lions"] },
+            { word: "TIGER", phonetic: "/ˈtaɪ.ɡər/", meaning: "Harimau", category: "animals", tier: 2, color: "#f97316", aliases: ["tiger", "tigers"] },
+            { word: "RABBIT", phonetic: "/ˈræb.ɪt/", meaning: "Kelinci", category: "animals", tier: 2, color: "#ec4899", aliases: ["rabbit", "rabbits"] },
+            { word: "MONKEY", phonetic: "/ˈmʌŋ.ki/", meaning: "Monyet", category: "animals", tier: 2, color: "#a855f7", aliases: ["monkey", "monkeys"] },
+            { word: "HORSE", phonetic: "/hɔːs/", meaning: "Kuda", category: "animals", tier: 2, color: "#b45309", aliases: ["horse", "horses"] },
+            { word: "TURTLE", phonetic: "/ˈtɜː.təl/", meaning: "Kura-kura", category: "animals", tier: 2, color: "#10b981", aliases: ["turtle", "turtles"] },
+            { word: "ELEPHANT", phonetic: "/ˈel.ɪ.fənt/", meaning: "Gajah", category: "animals", tier: 3, color: "#6366f1", aliases: ["elephant", "elephants"] },
+            { word: "GIRAFFE", phonetic: "/dʒɪˈrɑːf/", meaning: "Jerapah", category: "animals", tier: 3, color: "#eab308", aliases: ["giraffe", "giraffes"] },
+            { word: "BUTTERFLY", phonetic: "/ˈbʌt.ə.flaɪ/", meaning: "Kupu-kupu", category: "animals", tier: 3, color: "#ec4899", aliases: ["butterfly"] },
+            { word: "CROCODILE", phonetic: "/ˈkrɒk.ə.daɪl/", meaning: "Buaya", category: "animals", tier: 3, color: "#059669", aliases: ["crocodile"] },
+
+            // 3. Warna & Angka (Colors & Numbers)
+            { word: "RED", phonetic: "/red/", meaning: "Merah", category: "colors", tier: 1, color: "#ef4444", aliases: ["red"] },
+            { word: "BLUE", phonetic: "/bluː/", meaning: "Biru", category: "colors", tier: 1, color: "#3b82f6", aliases: ["blue"] },
+            { word: "GREEN", phonetic: "/ɡriːn/", meaning: "Hijau", category: "colors", tier: 1, color: "#10b981", aliases: ["green"] },
+            { word: "YELLOW", phonetic: "/ˈjel.əʊ/", meaning: "Kuning", category: "colors", tier: 2, color: "#eab308", aliases: ["yellow"] },
+            { word: "PURPLE", phonetic: "/ˈpɜː.pəl/", meaning: "Ungu", category: "colors", tier: 2, color: "#a855f7", aliases: ["purple"] },
+            { word: "PINK", phonetic: "/pɪŋk/", meaning: "Merah Muda", category: "colors", tier: 1, color: "#ec4899", aliases: ["pink"] },
+            { word: "BROWN", phonetic: "/braʊn/", meaning: "Cokelat", category: "colors", tier: 2, color: "#92400e", aliases: ["brown"] },
+            { word: "WHITE", phonetic: "/waɪt/", meaning: "Putih", category: "colors", tier: 1, color: "#cbd5e1", aliases: ["white"] },
+            { word: "BLACK", phonetic: "/blæk/", meaning: "Hitam", category: "colors", tier: 1, color: "#475569", aliases: ["black"] },
+            { word: "ONE", phonetic: "/wʌn/", meaning: "Satu (1)", category: "colors", tier: 1, color: "#06b6d4", aliases: ["one", "1"] },
+            { word: "TWO", phonetic: "/tuː/", meaning: "Dua (2)", category: "colors", tier: 1, color: "#3b82f6", aliases: ["two", "2", "to", "too"] },
+            { word: "THREE", phonetic: "/θriː/", meaning: "Tiga (3)", category: "colors", tier: 1, color: "#10b981", aliases: ["three", "3", "tree"] },
+            { word: "FIVE", phonetic: "/faɪv/", meaning: "Lima (5)", category: "colors", tier: 1, color: "#14b8a6", aliases: ["five", "5"] },
+            { word: "SEVEN", phonetic: "/ˈsev.ən/", meaning: "Tujuh (7)", category: "colors", tier: 2, color: "#6366f1", aliases: ["seven", "7"] },
+            { word: "TEN", phonetic: "/ten/", meaning: "Sepuluh (10)", category: "colors", tier: 1, color: "#f97316", aliases: ["ten", "10"] },
+            { word: "TWENTY", phonetic: "/ˈtwen.ti/", meaning: "Dua Puluh (20)", category: "colors", tier: 3, color: "#f43f5e", aliases: ["twenty", "20"] },
+            { word: "HUNDRED", phonetic: "/ˈhʌn.drəd/", meaning: "Seratus (100)", category: "colors", tier: 3, color: "#8b5cf6", aliases: ["hundred", "100"] },
+
+            // 4. Buah & Makanan (Fruits & Food)
+            { word: "APPLE", phonetic: "/ˈæp.əl/", meaning: "Apel", category: "fruits", tier: 1, color: "#ef4444", aliases: ["apple", "apples"] },
+            { word: "BANANA", phonetic: "/bəˈnɑː.nə/", meaning: "Pisang", category: "fruits", tier: 2, color: "#eab308", aliases: ["banana", "bananas"] },
+            { word: "ORANGE", phonetic: "/ˈɒr.ɪndʒ/", meaning: "Jeruk", category: "fruits", tier: 2, color: "#f97316", aliases: ["orange", "oranges"] },
+            { word: "MANGO", phonetic: "/ˈmæŋ.ɡəʊ/", meaning: "Mangga", category: "fruits", tier: 2, color: "#f59e0b", aliases: ["mango", "mangoes"] },
+            { word: "GRAPE", phonetic: "/ɡreɪp/", meaning: "Anggur", category: "fruits", tier: 2, color: "#8b5cf6", aliases: ["grape", "grapes"] },
+            { word: "PAPAYA", phonetic: "/pəˈpaɪ.ə/", meaning: "Pepaya", category: "fruits", tier: 2, color: "#fb923c", aliases: ["papaya"] },
+            { word: "MILK", phonetic: "/mɪlk/", meaning: "Susu", category: "fruits", tier: 1, color: "#38bdf8", aliases: ["milk"] },
+            { word: "WATER", phonetic: "/ˈwɔː.tər/", meaning: "Air Minum", category: "fruits", tier: 1, color: "#0ea5e9", aliases: ["water"] },
+            { word: "RICE", phonetic: "/raɪs/", meaning: "Nasi / Beras", category: "fruits", tier: 1, color: "#cbd5e1", aliases: ["rice"] },
+            { word: "BREAD", phonetic: "/bred/", meaning: "Roti", category: "fruits", tier: 1, color: "#d97706", aliases: ["bread"] },
+            { word: "EGG", phonetic: "/eɡ/", meaning: "Telur", category: "fruits", tier: 1, color: "#fbbf24", aliases: ["egg", "eggs"] },
+            { word: "CAKE", phonetic: "/keɪk/", meaning: "Kue", category: "fruits", tier: 1, color: "#f472b6", aliases: ["cake", "cakes"] },
+            { word: "WATERMELON", phonetic: "/ˈwɔː.təˌmel.ən/", meaning: "Semangka", category: "fruits", tier: 3, color: "#10b981", aliases: ["watermelon"] },
+            { word: "PINEAPPLE", phonetic: "/ˈpaɪnˌæp.əl/", meaning: "Nanas", category: "fruits", tier: 3, color: "#eab308", aliases: ["pineapple"] },
+            { word: "STRAWBERRY", phonetic: "/ˈstrɔː.bər.i/", meaning: "Stroberi", category: "fruits", tier: 3, color: "#f43f5e", aliases: ["strawberry"] },
+
+            // 5. Keluarga & Anggota Tubuh (Family & Body)
+            { word: "MOTHER", phonetic: "/ˈmʌð.ər/", meaning: "Ibu", category: "family", tier: 2, color: "#ec4899", aliases: ["mother", "mom"] },
+            { word: "FATHER", phonetic: "/ˈfɑː.ðər/", meaning: "Ayah", category: "family", tier: 2, color: "#3b82f6", aliases: ["father", "dad"] },
+            { word: "SISTER", phonetic: "/ˈsɪs.tər/", meaning: "Saudara Perempuan", category: "family", tier: 2, color: "#a855f7", aliases: ["sister", "sisters"] },
+            { word: "BROTHER", phonetic: "/ˈbrʌð.ər/", meaning: "Saudara Laki-laki", category: "family", tier: 2, color: "#0ea5e9", aliases: ["brother", "brothers"] },
+            { word: "BABY", phonetic: "/ˈbeɪ.bi/", meaning: "Bayi", category: "family", tier: 1, color: "#f472b6", aliases: ["baby"] },
+            { word: "EYE", phonetic: "/aɪ/", meaning: "Mata", category: "family", tier: 1, color: "#06b6d4", aliases: ["eye", "eyes"] },
+            { word: "EAR", phonetic: "/ɪər/", meaning: "Telinga", category: "family", tier: 1, color: "#f59e0b", aliases: ["ear", "ears"] },
+            { word: "NOSE", phonetic: "/nəʊz/", meaning: "Hidung", category: "family", tier: 1, color: "#f97316", aliases: ["nose"] },
+            { word: "MOUTH", phonetic: "/maʊθ/", meaning: "Mulut", category: "family", tier: 2, color: "#ef4444", aliases: ["mouth"] },
+            { word: "HAND", phonetic: "/hænd/", meaning: "Tangan", category: "family", tier: 1, color: "#10b981", aliases: ["hand", "hands"] },
+            { word: "FOOT", phonetic: "/fʊt/", meaning: "Kaki", category: "family", tier: 1, color: "#14b8a6", aliases: ["foot", "feet"] },
+            { word: "HEAD", phonetic: "/hed/", meaning: "Kepala", category: "family", tier: 1, color: "#6366f1", aliases: ["head"] },
+            { word: "GRANDMOTHER", phonetic: "/ˈɡræn.mʌð.ər/", meaning: "Nenek", category: "family", tier: 3, color: "#f43f5e", aliases: ["grandmother", "grandma"] },
+            { word: "GRANDFATHER", phonetic: "/ˈɡræn.fɑː.ðər/", meaning: "Kakek", category: "family", tier: 3, color: "#2563eb", aliases: ["grandfather", "grandpa"] },
+
+            // 6. Alam & Cuaca (Nature & Weather)
+            { word: "SUN", phonetic: "/sʌn/", meaning: "Matahari", category: "nature", tier: 1, color: "#f59e0b", aliases: ["sun"] },
+            { word: "MOON", phonetic: "/muːn/", meaning: "Bulan", category: "nature", tier: 1, color: "#6366f1", aliases: ["moon"] },
+            { word: "STAR", phonetic: "/stɑːr/", meaning: "Bintang", category: "nature", tier: 1, color: "#eab308", aliases: ["star", "stars"] },
+            { word: "SKY", phonetic: "/skaɪ/", meaning: "Langit", category: "nature", tier: 1, color: "#38bdf8", aliases: ["sky"] },
+            { word: "TREE", phonetic: "/triː/", meaning: "Pohon", category: "nature", tier: 1, color: "#10b981", aliases: ["tree", "trees"] },
+            { word: "FLOWER", phonetic: "/ˈflaʊ.ər/", meaning: "Bunga", category: "nature", tier: 2, color: "#ec4899", aliases: ["flower", "flowers"] },
+            { word: "RAIN", phonetic: "/reɪn/", meaning: "Hujan", category: "nature", tier: 2, color: "#0ea5e9", aliases: ["rain", "rainy"] },
+            { word: "CLOUD", phonetic: "/klaʊd/", meaning: "Awan", category: "nature", tier: 2, color: "#38bdf8", aliases: ["cloud", "clouds"] },
+            { word: "RIVER", phonetic: "/ˈrɪv.ər/", meaning: "Sungai", category: "nature", tier: 2, color: "#0284c7", aliases: ["river", "rivers"] },
+            { word: "MOUNTAIN", phonetic: "/ˈmaʊn.tɪn/", meaning: "Gunung", category: "nature", tier: 3, color: "#14b8a6", aliases: ["mountain", "mountains"] },
+            { word: "RAINBOW", phonetic: "/ˈreɪn.bəʊ/", meaning: "Pelangi", category: "nature", tier: 3, color: "#a855f7", aliases: ["rainbow"] },
+
+            // 7. Kendaraan & Tempat (Vehicles & Places)
+            { word: "CAR", phonetic: "/kɑːr/", meaning: "Mobil", category: "vehicles", tier: 1, color: "#ef4444", aliases: ["car", "cars"] },
+            { word: "BUS", phonetic: "/bʌs/", meaning: "Bus", category: "vehicles", tier: 1, color: "#f59e0b", aliases: ["bus"] },
+            { word: "BIKE", phonetic: "/baɪk/", meaning: "Sepeda", category: "vehicles", tier: 1, color: "#10b981", aliases: ["bike", "bicycle"] },
+            { word: "TRAIN", phonetic: "/treɪn/", meaning: "Kereta Api", category: "vehicles", tier: 2, color: "#3b82f6", aliases: ["train", "trains"] },
+            { word: "SHIP", phonetic: "/ʃɪp/", meaning: "Kapal Laut", category: "vehicles", tier: 2, color: "#06b6d4", aliases: ["ship", "boat"] },
+            { word: "AIRPLANE", phonetic: "/ˈeə.pleɪn/", meaning: "Pesawat Terbang", category: "vehicles", tier: 3, color: "#6366f1", aliases: ["airplane", "plane"] },
+            { word: "HOUSE", phonetic: "/haʊs/", meaning: "Rumah", category: "vehicles", tier: 1, color: "#f97316", aliases: ["house", "home"] },
+            { word: "SCHOOL", phonetic: "/skuːl/", meaning: "Sekolah", category: "vehicles", tier: 1, color: "#8b5cf6", aliases: ["school"] },
+            { word: "HOSPITAL", phonetic: "/ˈhɒs.pɪ.təl/", meaning: "Rumah Sakit", category: "vehicles", tier: 3, color: "#f43f5e", aliases: ["hospital"] },
+
+            // 8. Kata Kerja Sehari-hari (Actions)
+            { word: "READ", phonetic: "/riːd/", meaning: "Membaca", category: "actions", tier: 1, color: "#3b82f6", aliases: ["read"] },
+            { word: "WRITE", phonetic: "/raɪt/", meaning: "Menulis", category: "actions", tier: 2, color: "#8b5cf6", aliases: ["write", "right"] },
+            { word: "RUN", phonetic: "/rʌn/", meaning: "Berlari", category: "actions", tier: 1, color: "#ef4444", aliases: ["run"] },
+            { word: "WALK", phonetic: "/wɔːk/", meaning: "Berjalan", category: "actions", tier: 1, color: "#10b981", aliases: ["walk"] },
+            { word: "EAT", phonetic: "/iːt/", meaning: "Makan", category: "actions", tier: 1, color: "#f59e0b", aliases: ["eat"] },
+            { word: "DRINK", phonetic: "/drɪŋk/", meaning: "Minum", category: "actions", tier: 1, color: "#06b6d4", aliases: ["drink"] },
+            { word: "SLEEP", phonetic: "/sliːp/", meaning: "Tidur", category: "actions", tier: 2, color: "#6366f1", aliases: ["sleep"] },
+            { word: "STUDY", phonetic: "/ˈstʌd.i/", meaning: "Belajar", category: "actions", tier: 2, color: "#14b8a6", aliases: ["study"] },
+            { word: "PLAY", phonetic: "/pleɪ/", meaning: "Bermain", category: "actions", tier: 1, color: "#ec4899", aliases: ["play"] },
+            { word: "SING", phonetic: "/sɪŋ/", meaning: "Bernyanyi", category: "actions", tier: 1, color: "#a855f7", aliases: ["sing"] }
+        ];
+
+        // Kumpulan Emoji Besar Perayaan Jawaban Benar
+        const CELEBRATION_EMOJIS = ["🌟", "🎉", "🥳", "🏆", "👏", "💯", "🚀", "✨", "😄", "🔥"];
+<!-- ... existing code ... -->
+            masteredWords: [],
+            isMicListening: false,
+            isBgmEnabled: true,
+            recognition: null,
+            speechSupported: false
+        };
+
+        /**
+         * INISIALISASI AUDIO EFEK & BACKSOUND MUSIK CERIA (TONE.JS)
+         */
+        let successSynth, missSynth, bgmSynth, bgmLoop;
+
+        async function initAudio() {
+            try {
+                if (typeof Tone === 'undefined') return;
+                
+                if (Tone.context.state !== 'running') {
+                    await Tone.start();
+                }
+
+                if (!successSynth) {
+                    successSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "triangle" },
+                        envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.4 }
+                    }).toDestination();
+                    successSynth.volume.value = -5;
+                }
+
+                if (!missSynth) {
+                    missSynth = new Tone.MembraneSynth({
+                        pitchDecay: 0.05,
+                        octaves: 3,
+                        oscillator: { type: "sine" }
+                    }).toDestination();
+                    missSynth.volume.value = -6;
+                }
+
+                // Inisialisasi Backsound Melodi Ceria untuk Anak SD
+                if (!bgmSynth) {
+                    bgmSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.05, decay: 0.25, sustain: 0.2, release: 0.8 }
+                    }).toDestination();
+                    bgmSynth.volume.value = -20; // Volume lembut agar mikrofon tetap jernih menangkap suara
+
+                    const melodyNotes = [
+                        "C4", "E4", "G4", "E4",
+                        "A4", "G4", "E4", "G4",
+                        "F4", "A4", "G4", "F4",
+                        "E4", "D4", "C4", "G4"
+                    ];
+                    let stepIndex = 0;
+
+                    bgmLoop = new Tone.Loop((time) => {
+                        if (gameState.isBgmEnabled && gameState.isPlaying && bgmSynth) {
+                            const note = melodyNotes[stepIndex % melodyNotes.length];
+                            bgmSynth.triggerAttackRelease(note, "8n", time);
+                            stepIndex++;
+                        }
+                    }, "4n");
+
+                    Tone.Transport.bpm.value = 115;
+                    bgmLoop.start(0);
+                }
+
+                if (gameState.isBgmEnabled && Tone.Transport.state !== 'started') {
+                    Tone.Transport.start();
+                }
+            } catch (e) {
+                console.warn("Audio synthesizer tidak dapat diinisialisasi:", e);
+            }
+        }
+
+        function playSuccessSound(combo = 1) {
+            try {
+                if (!successSynth || Tone.context.state !== 'running') return;
+                const notes = combo > 2 ? ["C5", "E5", "G5", "C6"] : ["C5", "E5", "G5"];
+                const now = Tone.now();
+                notes.forEach((note, idx) => {
+                    successSynth.triggerAttackRelease(note, "16n", now + idx * 0.06);
+                });
+            } catch (e) {
+                console.warn("Gagal memutar efek suara benar:", e);
+            }
+        }
+
+        function playMissSound() {
+            try {
+                if (!missSynth || Tone.context.state !== 'running') return;
+                missSynth.triggerAttackRelease("G2", "8n", Tone.now());
+            } catch (e) {
+                console.warn("Gagal memutar efek suara salah:", e);
+            }
+        }
+
+        function toggleBgm() {
+            gameState.isBgmEnabled = !gameState.isBgmEnabled;
+            const btn = document.getElementById('btn-toggle-bgm');
+            if (!btn) return;
+            if (gameState.isBgmEnabled) {
+                btn.textContent = "🎵";
+                btn.classList.remove('opacity-50');
+                initAudio();
+            } else {
+                btn.textContent = "🔇";
+                btn.classList.add('opacity-50');
+            }
+        }
+<!-- ... existing code ... -->
+            // Tambah skor tetap +100, kombo & progres level
+            gameState.combo += 1;
+            const pointsEarned = 100;
+            gameState.score += pointsEarned;
+            gameState.wordsInCurrentLevel += 1;
+
+            if (!gameState.masteredWords.includes(cube.vocab.word)) {
+                gameState.masteredWords.push(cube.vocab.word);
+            }
+
+            playSuccessSound(gameState.combo);
+
+            // Pilih emoji perayaan besar secara acak
+            const bigEmoji = CELEBRATION_EMOJIS[Math.floor(Math.random() * CELEBRATION_EMOJIS.length)];
+
+            // Cek kenaikan level setiap 5 kosakata berhasil diucapkan
+            if (gameState.wordsInCurrentLevel >= gameState.wordsPerLevel) {
+                gameState.level += 1;
+                gameState.wordsInCurrentLevel = 0;
+                // Tingkatkan kecepatan secara bertahap seiring kenaikan level
+                gameState.cubeSpeed = Math.min(0.085, gameState.cubeSpeed + 0.007);
+                gameState.spawnInterval = Math.max(2600, gameState.spawnInterval - 300);
+                showFloatingFeedback(`NAIK LEVEL ${gameState.level}!`, 'text-amber-300', '🏆🎉', '+100 SKOR');
+            } else {
+                showFloatingFeedback(`BENAR! +100`, 'text-emerald-400', bigEmoji, cube.vocab.word);
+            }
+
+            // Reset transkrip visual
+            document.getElementById('live-transcript').textContent = `✓ "${cube.vocab.word}" terucap! (+100)`;
+<!-- ... existing code ... -->
+            playMissSound();
+            showFloatingFeedback(`TERLEWAT!`, 'text-rose-400', '😅', cube.vocab.word);
+
+            updateStatsUI();
+            updateTargetHUD();
+
+            if (gameState.lives <= 0) {
+                endGame();
+            } else if (gameState.activeCubes.length === 0) {
+                spawnWordCube();
+            }
+        }
+
+        /**
+         * INISIALISASI WEB SPEECH API (PENGENALAN SUARA LIVE)
+         */
+        function initSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                gameState.speechSupported = false;
+                const statusEl = document.getElementById('mic-status-text');
+                if (statusEl) statusEl.textContent = "Mikrofon tidak didukung browser ini (Gunakan Mode Ketik ⌨️)";
+                return;
+            }
+
+            try {
+                gameState.speechSupported = true;
+                const recognition = new SpeechRecognition();
+                recognition.lang = 'en-US';
+                recognition.continuous = true;
+                recognition.interimResults = true;
+                recognition.maxAlternatives = 3;
+
+                recognition.onstart = () => {
+                    gameState.isMicListening = true;
+                    const micBtn = document.getElementById('btn-mic-toggle');
+                    const statusEl = document.getElementById('mic-status-text');
+                    if (micBtn) micBtn.classList.add('mic-active', 'bg-rose-600');
+                    if (statusEl) statusEl.textContent = "Mikrofon Aktif • Sebutkan kata di kubus!";
+                };
+
+                recognition.onresult = (event) => {
+                    if (!gameState.isPlaying) return;
+                    let interimTranscript = '';
+                    for (let i = event.resultIndex; i < event.results.length; ++i) {
+                        const result = event.results[i];
+                        for (let j = 0; j < result.length; j++) {
+                            const spokenText = result[j].transcript.trim();
+                            if (j === 0) interimTranscript = spokenText;
+                            checkSpokenWord(spokenText);
+                        }
+                    }
+                    const transcriptEl = document.getElementById('live-transcript');
+                    if (transcriptEl && interimTranscript) {
+                        transcriptEl.textContent = `🎤 "${interimTranscript}"`;
+                    }
+                };
+
+                recognition.onerror = (event) => {
+                    // Abaikan error 'no-speech' atau 'aborted' yang wajar saat jeda bicara
+                    if (event.error === 'no-speech' || event.error === 'aborted') return;
+                    console.warn("Speech recognition error:", event.error);
+                    gameState.isMicListening = false;
+                    const micBtn = document.getElementById('btn-mic-toggle');
+                    const statusEl = document.getElementById('mic-status-text');
+                    if (micBtn) micBtn.classList.remove('mic-active', 'bg-rose-600');
+                    if (statusEl) {
+                        statusEl.textContent = event.error === 'not-allowed' 
+                            ? "Izin mikrofon ditolak • Gunakan Mode Ketik ⌨️" 
+                            : "Mikrofon terhenti • Klik ikon mikrofon untuk mengulang";
+                    }
+                };
+
+                recognition.onend = () => {
+                    gameState.isMicListening = false;
+                    const micBtn = document.getElementById('btn-mic-toggle');
+                    if (micBtn) micBtn.classList.remove('mic-active', 'bg-rose-600');
+                    // Restart otomatis jika permainan masih berjalan dan izin tidak ditolak
+                    if (gameState.isPlaying && gameState.speechSupported) {
+                        setTimeout(() => {
+                            if (gameState.isPlaying && !gameState.isMicListening) {
+                                try {
+                                    recognition.start();
+                                } catch (e) {
+                                    // Hindari InvalidStateError jika sudah berjalan
+                                }
+                            }
+                        }, 300);
+                    }
+                };
+
+                gameState.recognition = recognition;
+            } catch (err) {
+                console.warn("Gagal membuat SpeechRecognition:", err);
+                gameState.speechSupported = false;
+            }
+        }
+<!-- ... existing code ... -->
+            const categoryLabels = {
+                all: '🌟 Semua Topik SD',
+                school: '🎒 Sekolah',
+                animals: '🦁 Hewan',
+                colors: '🎨 Warna & Angka',
+                fruits: '🍎 Buah & Makanan',
+                family: '👨‍👩‍👧‍👦 Keluarga & Tubuh',
+                nature: '🌈 Alam & Cuaca',
+                vehicles: '🚗 Kendaraan & Tempat',
+                actions: '🏃 Kata Kerja'
+            };
+            document.getElementById('current-category-badge').textContent = categoryLabels[gameState.category];
+<!-- ... existing code ... -->
+            document.getElementById('btn-start-game').addEventListener('click', startGame);
+            document.getElementById('btn-restart-game').addEventListener('click', startGame);
+            document.getElementById('btn-toggle-bgm').addEventListener('click', toggleBgm);
+
+            // Tombol dengar bantuan pelafalan (Text-to-Speech)
+<!-- ... existing code ... -->
